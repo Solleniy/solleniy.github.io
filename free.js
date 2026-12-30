@@ -39,7 +39,7 @@ function init(){
    tile.append(grip);
   }
   world.append(tile);menu.add(new Option(name,i));
-  const w=key?500:i===0||i===7?1080:500;
+  const w=key?500:i===0||i===7||src.id==="awards"?1080:500;
   const h=key?245:Math.round(w*src.offsetHeight/src.offsetWidth);
   if(i===1)row=itemsHeight+105;
   const left=i<7?(i%2?0:i?580:0):1220+(i>7&&(i%2)?580:0);
@@ -49,9 +49,11 @@ function init(){
  });
  initial=items.map(o=>o.box);
  for(let i=8;i<items.length;i++)initial[i].top=i<10?initial[7].h+105:Math.max(...initial.slice(8,10).map(b=>b.top+b.h))+100;
+ initial.at(-1).top=Math.max(...initial.slice(8,-1).map(b=>b.top+b.h))+105;
  boxes=structuredClone(initial);
  try{
   const data=JSON.parse(localStorage.getItem(storage));
+  if(data?.length===boxes.length-1)data.push({...initial.at(-1),top:Math.max(...data.map(b=>b.top+b.h))+105});
   if(data?.length===boxes.length&&data.every(b=>['left','top','w','h','z'].every(p=>Number.isFinite(b[p]))&&b.w>=160&&b.h>=90))boxes=data;
  }catch{}
 }
