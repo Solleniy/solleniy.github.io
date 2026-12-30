@@ -46,6 +46,7 @@
   return {go,index:()=>pos};
  }
  const small=setup(main), big=setup(viewer);
+ document.querySelectorAll('#experience .award-result').forEach(link=>link.addEventListener('click',()=>small.go(link.id==='estate-diploma'?1:0,true)));
  main.querySelectorAll('.award-photo').forEach((b,i)=>b.onclick=()=>{viewer.showModal();big.go(i,true)});
  viewer.querySelector('.award-close').onclick=()=>viewer.close();
  viewer.onclose=()=>small.go(big.index(),true);
