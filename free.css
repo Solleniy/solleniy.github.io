@@ -1,0 +1,50 @@
+.free-open{display:inline-flex;align-items:center;gap:7px;font:650 14px Manrope,sans-serif;padding:8px 12px;border-radius:7px;color:#9bd8ff;background:#283847}
+.free-open svg{width:17px;height:17px}
+.free-open:hover{background:#38526a}
+body.editing{overflow:hidden}
+#desk{position:fixed;inset:0;background:#18181b;z-index:500;color:#eee;font:500 14px Manrope,sans-serif;user-select:none;touch-action:none;overflow:hidden}
+#desk[hidden]{display:none}
+#desk .plane{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
+#desk .world{position:absolute;transform-origin:0 0}
+#desk .piece{position:absolute;cursor:move;outline:1px solid #ffffff29;background:#222225}
+#desk .piece.active,#desk .piece:hover{outline:calc(2px * var(--inv)) solid #46b4ff}
+#desk .content{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#desk .replica{position:absolute;container-type:inline-size;transform-origin:0 0}
+#desk .frame{margin:0;outline:none;box-shadow:none}
+#desk .frame *,#desk .frame *:before,#desk .frame *:after{animation:none!important}
+#desk .profile h1{clip-path:none;opacity:1}
+#desk .label,#desk .signature,#desk .pointer,#desk .corners,#desk .canvas-pointer{display:none}
+#desk .shot{height:100%;width:100%;gap:0}
+#desk .shot-name{display:none}
+#desk .shot-pic{height:100%;width:100%;aspect-ratio:auto;outline:none}
+#desk .piece-name,#desk .measure{position:absolute;white-space:nowrap;scale:var(--inv);font:600 13px Manrope,sans-serif}
+#desk .piece-name{bottom:100%;left:0;padding-bottom:10px;transform-origin:left bottom;color:var(--tint)}
+#desk .measure{top:100%;left:50%;translate:-50% 10px;background:#1687d9;padding:3px 8px;border-radius:4px;transform-origin:top}
+#desk .grip{position:absolute;width:24px;height:24px;translate:-50% -50%;scale:var(--inv);display:grid;place-items:center}
+#desk .grip:before{content:"";width:8px;height:8px;border:1.5px solid #1687d9;background:white}
+#desk .grip:hover:before{background:#9cdbff}
+#desk .piece:not(.active) :is(.grip,.measure){display:none}
+#desk .strip{display:flex;gap:4px;align-items:center;background:#27272b;border:1px solid #424247;border-radius:12px;padding:5px;position:absolute;box-shadow:0 6px 17px #0003}
+#desk .upper{top:14px;left:14px;right:14px}
+#desk .lower{bottom:22px;left:50%;transform:translateX(-50%)}
+#desk .strip :is(button,a,select){border:0;color:#eee;font:600 14px Manrope,sans-serif;border-radius:7px;white-space:nowrap;padding:9px 12px;cursor:pointer;background:#27272b}
+#desk .strip :is(button,a,select):hover{background:#414147}
+#desk .strip button:disabled{opacity:.35}
+#desk .upper .finish{background:#a0d9ff;color:#14212a;margin-left:auto}
+#desk .hint{margin:auto;color:#c1c1ca;font-size:13px}
+#desk .strip .visit{background:#325573}
+#desk .strip [hidden]{display:none}
+@media(max-width:970px){#desk .hint{display:none}}
+@media(max-width:740px){
+ header .free-open{margin-left:auto;padding:8px;font-size:12px}
+ header .free-open svg{display:none}
+ header .free-open+.reach{margin-left:0}
+ #desk .upper{top:6px;left:5px;right:5px}
+ #desk .strip :is(button,a,select){font-size:12px;padding:10px 7px}
+ #desk .upper select{min-width:0;flex:1}
+ #desk .lower{bottom:max(12px,env(safe-area-inset-bottom))}
+ #desk .grip{width:34px;height:34px}
+ #desk .grip:before{width:11px;height:11px}
+}
+@media(max-width:355px){header .reach{display:none}}
+

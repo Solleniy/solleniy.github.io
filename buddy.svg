@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" font-family="Arial,Helvetica,sans-serif" fill="#221840">
+<defs>
+<filter id="s" x="-60%" y="-60%" width="220%" height="230%"><feDropShadow dx="0" dy="22" stdDeviation="21" flood-color="#221840" flood-opacity=".19"/></filter>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48V0H48" fill="none" stroke="#221840" stroke-opacity=".13"/></pattern>
+</defs><rect width="960" height="720" fill="#c8b9ff"/><rect width="960" height="720" fill="url(#grid)"/><g fill="none" stroke="#6e52d8" stroke-width="3" opacity=".6">
+<ellipse cx="480" cy="360" rx="590" ry="195" transform="rotate(-24 480 360)"/><ellipse cx="480" cy="360" rx="590" ry="221" transform="rotate(-24 480 360)"/><ellipse cx="480" cy="360" rx="590" ry="247" transform="rotate(-24 480 360)"/></g>
+<g transform="rotate(5 506 342)"><rect x="209" y="82" width="592" height="534" rx="45" fill="#251e3e" filter="url(#s)"/>
+<text x="258" y="163" font-size="42" font-weight="bold" fill="white" letter-spacing="-1">AI Buddy</text><g fill="#b8a9ed"><circle cx="690" cy="148" r="5"/><circle cx="709" cy="148" r="5"/><circle cx="728" cy="148" r="5"/></g>
+<path d="M257 198H750" stroke="#4d4367" stroke-width="2"/>
+<text x="258" y="268" fill="#f6f2ff" font-size="37" font-weight="bold">Доступ стажёра</text>
+<path d="M294 333V530" stroke="#564a78" stroke-width="4"/><path d="M294 333V430" stroke="#b4ee91" stroke-width="4"/>
+<circle cx="294" cy="338" r="26" fill="#c2ff90"/><path d="m281 337 10 10 17-19" stroke="#252038" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="294" cy="433" r="26" fill="#ac93ff"/><circle cx="294" cy="433" r="10" fill="#352667"/>
+<circle cx="294" cy="528" r="24" fill="#251e3e" stroke="#605577" stroke-width="4"/>
+<g fill="white" font-size="30"><text x="351" y="349">Запрос отправлен</text><text x="351" y="444" fill="#c4aeff">На согласовании</text><text x="351" y="539" fill="#aaa0bd">Доступ открыт</text></g></g>
+<g transform="rotate(-12 172 230)" filter="url(#s)"><rect x="60" y="112" width="200" height="190" rx="58" fill="#bdfb91"/><path d="M161 122v44" stroke="#251e3e" stroke-width="9"/><circle cx="161" cy="125" r="12"/><rect x="86" y="158" width="148" height="104" rx="44"/><g fill="#c9ffa2"><rect x="117" y="186" width="19" height="42" rx="10"/><rect x="185" y="186" width="19" height="42" rx="10"/></g></g>
+<path d="m747 445 137 77-61 14-28 59Z" stroke="#fff" stroke-width="8" stroke-linejoin="round" fill="#8353fa"/>
+<path d="m814 75 9 34 35 10-35 9-9 35-10-35-35-9 35-10Z" fill="#fff"/></svg>

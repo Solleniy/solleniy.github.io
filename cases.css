@@ -1,0 +1,87 @@
+.uxdemo {
+  margin-block: 36px;
+  border-top:1px solid var(--line);
+  padding-top:30px;
+  container-type:inline-size;
+}
+.uxdemo-label,.uxdemo-scene span {
+  font:600 13px/1.4 Manrope,Arial,sans-serif;
+  letter-spacing:.045em;
+}
+.uxdemo-label {color:var(--accent)}
+.uxdemo h3 {
+  font-size:clamp(23px,3vw,33px);
+  letter-spacing:-.035em;
+  line-height:1.2;
+  margin:9px 0 20px;
+}
+.uxdemo-options:not([hidden]),.uxdemo-tabs:not([hidden]) {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.uxdemo-options label {display:grid;flex:1 1 175px;gap:6px;color:var(--muted);font-size:14px}
+.uxdemo-options select {font:inherit;font-size:16px;color:var(--ink);background:#1c1c20;border:1px solid #888891;border-radius:8px;min-height:44px;padding:6px 12px}
+.uxdemo :is(button,select) {scroll-margin-block:90px 20px}
+.uxdemo-tabs button:focus-visible,.uxdemo-options select:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.uxdemo-tabs button,.uxdemo-action {
+  font-size:15px;
+  line-height:1.3;
+  font-weight:650;
+  padding:10px 16px;
+  min-height:44px;
+  border-radius:24px;
+  transition:color .18s, background .18s, border-color .18s;
+}
+.uxdemo-tabs button {border:1px solid #82828b;color:#f0eff4}
+.uxdemo-tabs button:hover:not(:disabled) {border-color:var(--accent)}
+.uxdemo-tabs [aria-pressed="true"] {border-color:var(--accent);background:var(--accent);color:#15151a}
+.uxdemo-tabs button:disabled {text-decoration:line-through;color:var(--muted);cursor:not-allowed}
+.uxdemo-scene {
+  color:#1d1b25;
+  background-color:var(--paper);
+  
+  background-size:16px 16px;
+  border-radius:17px;
+  padding:clamp(20px,4cqw,40px);
+  display:grid;
+  grid-template-columns:1.22fr 1fr;
+  align-items:center;
+  gap:5%;
+  min-height:290px;
+  line-height:1.52;
+}
+.uxdemo-scene span {display:block;color:var(--tone)}
+.uxdemo-scene strong {display:block;letter-spacing:-.035em;line-height:1.16;text-wrap:balance}
+.uxdemo-info {font-size:16px}
+.uxdemo-info strong {font-size:clamp(25px,4.3cqw,39px);margin:12px 0 16px}
+.uxdemo-ticket {
+  background:#ffffffed;
+  border:1px solid var(--accent);
+  padding:clamp(21px,3cqw,32px);
+  border-radius:15px;
+}
+.uxdemo-ticket strong {font-size:clamp(19px,2.6cqw,25px);margin:10px 0 24px}
+.uxdemo-action {background:var(--tone);color:#fff;text-align:center;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.uxdemo-action svg{flex-shrink:0}
+.uxdemo :is(.uxdemo-info,.uxdemo-ticket){min-width:0;overflow-wrap:anywhere}
+.uxdemo-ticket {box-shadow:0 9px 23px -15px var(--tone)}
+.uxdemo-diagram {width:min(100%,240px);color:var(--tone);margin:0 0 19px}
+.uxdemo-note {margin-top:24px;border-inline-start:2px solid var(--accent);padding-inline-start:18px;line-height:1.6;color:var(--ink);font:500 16px/1.55 Manrope,Arial,sans-serif;max-width:73ch}
+.uxdemo-note strong{display:block;color:var(--accent);margin-bottom:4px}
+.uxdemo-action:hover {background:#19171f}
+.uxdemo-action:focus-visible {outline:3px solid var(--tone);outline-offset:3px}
+@container (max-width:610px) {
+  .uxdemo-scene {grid-template-columns:1fr;gap:22px}
+  .uxdemo-tabs button {font-size:14px;padding:9px 12px}
+  .uxdemo-info {font-size:15px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .uxdemo-diagram .ux-trace{stroke-dasharray:1;animation:uxdemo-draw .52s .09s cubic-bezier(.2,.65,.3,1) both}
+  .uxdemo-action svg{transition:transform .2s}
+  .uxdemo-action:is(:hover,:focus-visible) svg{transform:translateX(3px)}
+  @keyframes uxdemo-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .uxdemo-info,.uxdemo-ticket {animation:uxdemo-enter .26s ease-out both}
+  .uxdemo-ticket {animation-delay:.04s}
+  @keyframes uxdemo-enter {from {opacity:0;transform:translateY(7px)} to {opacity:1;transform:none}}
+}
+@media print {.uxdemo {display:none}}
+@media (forced-colors:active) {
+  .uxdemo-tabs button[aria-pressed="true"] {outline:2px solid Highlight;outline-offset:-5px}
+}

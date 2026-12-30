@@ -1,0 +1,99 @@
+*{box-sizing:border-box}
+body,dialog{background:#f5f3ee;color:#20211f;font:18px/1.4 Roboto,Arial,sans-serif;margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:relative;display:grid;place-items:center;text-align:center;height:100svh;min-height:530px;color:white;background:linear-gradient(#120f0c66,#120f0c66),url(./media/room0.png) center/cover;border-radius:0 0 4vw 4vw}
+nav,aside,footer,article,#contacts{display:flex;align-items:center;justify-content:space-between}
+nav,aside{position:absolute;background:#201e1bc9;backdrop-filter:blur(18px);border-radius:60px;padding:10px 20px;gap:3vw;font-size:16px}
+nav{top:28px;width:93%;padding-left:26px;z-index:2}
+strong{margin-right:auto;font-size:20px}
+aside{bottom:28px;width:min(94%,576px)}
+summary,button{cursor:pointer}
+summary{list-style:none}
+nav summary{background:#ffffff26;border-radius:50%;padding:12px;width:48px}
+nav details div{position:absolute;right:0;top:110%;background:#24241f;border-radius:24px;padding:26px;text-align:left;width:260px}
+nav details a{display:block;margin-top:14px}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.04em}
+h1{font:900 min(17vw,200px)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.07em;padding-right:.07em}
+header p{margin:12px 0 28px;font-size:20px}
+button,.pill{display:inline-block;background:#e9e9e1;color:#20211f;font:bold 14px Arial;border:0;border-radius:40px;padding:16px 24px}
+header button,.pill{background:white}
+button:hover,.pill:hover,[aria-pressed=true],form button{background:#363e30;color:white;text-decoration:none}
+#rooms,#contacts,footer{width:88%;max-width:1264px;margin:auto}
+#rooms{padding:clamp(50px,8.33vw,120px) 0 72px}
+h2{font-size:clamp(40px,4.5vw,64px)}
+article{margin-top:50px;gap:6%}
+article:first-of-type{margin-top:70px}
+article:nth-of-type(even){flex-direction:row-reverse}
+article div{flex:1}
+img{width:100%;object-fit:cover;border-radius:20px}
+article img{width:55%;aspect-ratio:1.93}
+h3,#contacts h2{font-size:clamp(30px,3.45vw,50px);margin:20px 0}
+article p{margin:10px 0 30px;color:#51534c}
+#contacts{background:#363e30;color:white;border-radius:24px;padding:15px 32px;min-height:130px;font-size:20px}
+#contacts div{width:55%}
+#contacts p{margin:10px 0}
+#faq{margin-top:34px;background:linear-gradient(#f5f3eeaa,#f5f3eeaa),url(./media/room3.png) center/cover;border-radius:40px;display:grid;grid-template-columns:42% 58%;padding:56px 6%;min-height:530px}
+#faq details{margin-bottom:14px;border-radius:20px;padding:20px 24px;background:#f5f3eee6;font-size:16px}
+#faq summary{display:flex;justify-content:space-between;font-weight:bold}
+#faq summary:after{content:'+';margin-left:10px}
+#faq [open] summary:after{content:'−'}
+footer{min-height:172px;font-size:16px}
+footer a:first-child{font-size:34px;font-weight:bold}
+dialog{margin:auto;border:none;border-radius:26px;padding:56px 28px 28px;width:min(94%,892px)}
+dialog::backdrop{background:#0009}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#close{position:absolute;right:12px;top:6px;font-size:24px;padding:8px 16px}
+dialog button{padding:13px}
+input{display:block;padding:12px;border:1px solid #ccc;border-radius:12px;width:100%;margin:4px 0 12px;font:inherit;min-width:0}
+form{margin-top:16px;font-size:16px}
+output{display:block}
+@media(max-width:760px){
+nav>a{display:none}
+aside{font-size:13px;text-align:left;padding:10px 14px;border-radius:24px}
+article,article:nth-of-type(even),#contacts,footer{flex-direction:column;align-items:start}
+article img,#contacts div{width:100%}
+#faq,.grid{display:block}
+#faq h2{margin-bottom:30px}
+footer{padding:32px 0;gap:14px}
+dialog{padding:54px 16px 20px}
+dialog img{height:150px}
+body:has(dialog[open]){overflow:hidden}
+}
+[hidden]{display:none}
+
+
+@font-face{font-family:Manrope;src:url(Manrope.ttf)}
+body,dialog,button,.pill{font-family:Manrope,Arial,sans-serif}
+h1{font-family:Manrope,Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+nav summary{display:grid;place-items:center;height:48px}
+small{font:13px monospace;color:#53614c;letter-spacing:.08em}
+article{scroll-margin-top:32px}
+article img{cursor:zoom-in}
+#photo{aspect-ratio:1.65}
+dialog{max-height:90dvh;overscroll-behavior:contain}
+dialog h3{font-size:32px}
+.grid>*{min-width:0}
+#contacts a,footer a:last-child{text-decoration:underline;text-underline-offset:4px}
+button,.pill{transition:color .24s,background .24s}
+output{margin-top:12px;font-weight:bold}
+@media(max-width:760px){
+header{height:82svh;background-position:60% center}
+h1{font-size:26vw}
+nav{top:15px}
+article img{aspect-ratio:1.48;margin-bottom:20px}
+article:first-of-type{margin-top:34px}
+article h3{margin:9px 0 14px}
+article p{margin-bottom:18px}
+#faq{padding:38px 6%;min-height:400px}
+#contacts{padding:6%;font-size:16px}
+#contacts h2{margin:0 0 14px}
+dialog button{font-size:13px;padding:12px}
+#info{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+dialog[open],details[open] p{animation:appear .32s ease-out}
+@keyframes appear{from{opacity:0;translate:0 10px}}
+@media(hover:hover){article img{transition:transform .5s}article img:hover{transform:scale(1.018)}}
+}

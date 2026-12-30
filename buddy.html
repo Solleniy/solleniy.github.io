@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Buddy — Первый день</title>
+<link rel="stylesheet" href="./buddy-app.css">
+<script defer src="./buddy-app.js"></script>
+</head>
+<body>
+<header>
+<a href="./index.html#board-buddy" aria-label="К доске проектов"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a>
+<strong><i></i>AI Buddy</strong>
+<div class="switch" aria-label="Выбор роли" role="group">
+<button id="intern" aria-pressed="true">Стажёр</button><button id="mentor" aria-pressed="false">Наставник</button></div>
+</header>
+<main>
+<aside>
+<h1>Первый день</h1>
+<p id="progress"></p>
+<div class="line"><b></b><b></b><b></b></div>
+<ol>
+<li>Профиль заполнен</li>
+<li>Доступ к ресурсам</li>
+<li>Знакомство с командой</li>
+</ol>
+<svg class="space" viewBox="0 0 360 255" aria-hidden="true">
+<g stroke="#9176ec" fill="none" transform="rotate(-24 180 138)">
+<ellipse cx="180" cy="138" rx="236" ry="69"/>
+<ellipse cx="180" cy="138" rx="266" ry="86"/>
+<ellipse cx="180" cy="138" rx="296" ry="102"/>
+</g>
+<g fill="#c4fb98"><path d="M48 45q1 18 18 19-17 2-18 19-2-17-19-19 17-1 19-19M303 175q1 18 18 19-17 2-18 19-2-17-19-19 17-1 19-19"/><circle cx="302" cy="56" r="6"/></g>
+<g class="bot"><g transform="rotate(9 180 130)">
+<path fill="#9474ff" d="M87 123Q87 46 186 46Q280 46 280 123Q280 197 180 197L131 219 134 190Q87 182 87 123Z"/>
+<path fill="#cebfff" d="M85 112Q85 35 180 35Q275 35 275 112Q275 186 180 186L126 211 129 180Q85 170 85 112Z"/>
+<rect x="111" y="72" width="139" height="78" rx="39" fill="#201836"/>
+<g fill="#c4fb98" class="eyes"><rect x="148" y="93" width="14" height="36" rx="7"/><rect x="201" y="93" width="14" height="36" rx="7"/></g>
+</g></g>
+</svg>
+</aside>
+<section>
+<div class="head"><span id="caption"></span><button id="reset"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>Сначала</button></div>
+<div id="content" aria-live="polite"></div>
+</section>
+</main>
+<footer>Демо для портфолио. Все действия происходят в браузере, заявки никуда не отправляются.</footer>
+</body>
+</html>

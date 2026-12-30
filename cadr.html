@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CADR — фотостудия в Москве</title>
+<link rel="stylesheet" href="cadr.css">
+<script defer src="cadr.js"></script>
+</head>
+<body>
+<header id="top">
+<nav><strong>CADR</strong><a href="#rooms">Студии</a><a href="#contacts">О проекте</a>
+<details data-component="menu"><summary aria-label="Меню"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" d="M1 7h18M1 13h18"/></svg></summary>
+<div><b>Студии</b><a href="#room0">Дневной свет</a><a href="#room1">Циклорама</a><a href="#room2">Лофт</a><a href="#room3">Апартаменты</a><a href="#contacts">О проекте</a></div></details></nav>
+<div><h1>CADR</h1><p>Фотостудия в Москве</p><a class="pill" href="#rooms">Выбрать студию</a></div>
+<aside data-component="cookies">Демо фотостудии. Заявки не отправляются. <button>Понятно</button></aside>
+</header>
+<main>
+<section id="rooms">
+<h2>Студии</h2>
+<article id="room0">
+  <img loading="lazy" src="media/room0.png" alt="Зал «Дневной свет»">
+  <div><small>01 / 04</small><h3>Дневной свет</h3>
+  <b>Большое окно и светлый пол</b>
+  <p>Портреты и предметная съёмка</p>
+  <button>Подробнее и бронирование</button></div>
+</article>
+<article id="room1">
+  <img loading="lazy" src="media/room1.png" alt="Зал «Циклорама»">
+  <div><small>02 / 04</small><h3>Циклорама</h3>
+  <b>Белый фон без видимых стыков</b>
+  <p>Съёмка в полный рост и каталоги</p>
+  <button>Подробнее и бронирование</button></div>
+</article>
+<article id="room2">
+  <img loading="lazy" src="media/room2.png" alt="Зал «Лофт»">
+  <div><small>03 / 04</small><h3>Лофт</h3>
+  <b>Кирпич, металл и фактурный пол</b>
+  <p>Контрастный свет для портретов</p>
+  <button>Подробнее и бронирование</button></div>
+</article>
+<article id="room3">
+  <img loading="lazy" src="media/room3.png" alt="Зал «Апартаменты»">
+  <div><small>04 / 04</small><h3>Апартаменты</h3>
+  <b>Гостиная с диваном и мягким светом</b>
+  <p>Семейные съёмки и контент для брендов</p>
+  <button>Подробнее и бронирование</button></div>
+</article>
+</section>
+<section id="contacts"><h2>О проекте</h2><div>Учебный сайт фотостудии<p><a href="./index.html#board-cadr">Вернуться к портфолио</a></p></div></section>
+<section id="faq" data-component="accordion"><h2>Частые<br> вопросы</h2><div>
+<details name="faq"><summary>Как забронировать студию?</summary><p>Выберите зал и укажите дату, время и контакты в форме. В учебной версии заявка не отправляется.</p></details>
+<details name="faq"><summary>Что входит в аренду?</summary><p>Зал и мебель на фотографиях. Условия аренды оборудования уточните у администратора.</p></details>
+<details name="faq"><summary>Можно прийти со своим фотографом?</summary><p>Да, вы можете пригласить своего фотографа.</p></details>
+<details name="faq"><summary>Как перенести бронирование?</summary><p>Напишите на почту студии и укажите зал, дату бронирования и желаемое время.</p></details>
+</div></section>
+</main>
+<footer><a href="#top">CADR</a>Фотостудия в Москве <a href="./index.html#board-cadr">Вернуться к портфолио</a></footer>
+<dialog data-component="modal" aria-labelledby="title">
+<button aria-label="Закрыть" id="close">×</button>
+<div class="grid"><div data-component="slider">
+<img alt="" id="photo">
+<button aria-label="Предыдущий зал"><svg width="20" height="20" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(180 10 10)" d="M2 10h16m-7-7 7 7-7 7"/></svg></button>
+<button aria-label="Следующий зал"><svg width="20" height="20" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(0 10 10)" d="M2 10h16m-7-7 7 7-7 7"/></svg></button>
+<h3 id="title" aria-live="polite"></h3><p id="info"></p>
+</div>
+<div data-component="tabs">
+<button aria-pressed="true">Бронирование</button><button aria-pressed="false">Условия</button>
+<form data-component="form" autocomplete="off"><p>Для проверки используйте вымышленные данные. Бронь не создаётся.</p>
+<label>Имя<input required minlength="2" pattern=".*\S.*\S.*" placeholder="Ваше имя"></label>
+<label>Телефон<input required type="tel" pattern="\+?[0-9]{10,11}" placeholder="+79991234567"></label>
+<label>Дата<input required type="date"></label>
+<label>Время начала<input required type="time"></label>
+<button>Проверить заявку</button>
+<output></output>
+</form>
+<p hidden>Выберите зал стрелками. Укажите телефон без пробелов и время по Москве. Форма учебная и не резервирует зал.</p>
+</div></div></dialog>
+</body></html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Илья Хузин — продуктовый дизайнер</title>
+<link rel="stylesheet" href="./cases.css">
+<style>
+@font-face{font-family:Montserrat;src:url('./Montserrat.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url('./Manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+:root{--ink:#f5f4f6;--muted:#bab9c1;--line:#39393f;--blue:#7ac7ff;--green:#70d9bb;--violet:#b58cff;--pink:#ff98c0;--bg:#18181a;--paper:#222224;--orange:#ffab69;--red:#ff754e}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:500 16px/1.4 Montserrat,Arial,sans-serif;color:var(--ink);padding-bottom:95px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.16}
+button,a{background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:none;border:0;padding:0;text-align:left}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+img{display:block;width:100%}svg{display:block}
+header{display:flex;align-items:center;gap:20px;height:60px;padding:0 3%;background:#242426;border-bottom:1px solid #37373a;font-size:16px;font-weight:600}
+header a{padding-left:20px;border-left:1px solid #49494d}header svg{width:17px;height:26px}
+header .jump{margin-left:auto;color:#bbbcc0;border:0;font-size:14px}
+header a:hover{color:var(--blue)}
+.canvas{width:min(88.5%,1080px);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4%;row-gap:6.25cqw;container-type:inline-size}
+.layout{width:min(100%,1220px);margin:0 auto;container-type:inline-size}
+.frame{position:relative;background:var(--paper);outline:1px solid color-mix(in srgb,var(--accent) 80%,transparent);padding:3.1cqw;min-width:0;transition:box-shadow .2s,outline-color .2s}
+.frame.chosen{outline:2px solid var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 10%,transparent)}
+.label{color:var(--accent);position:absolute;bottom:calc(100% + .92cqw);left:0;font-weight:550;font-size:1.8cqw;line-height:1;display:flex;gap:.75cqw;align-items:center}
+.label svg{width:1.96cqw;height:1.96cqw;stroke:currentColor;fill:none;stroke-width:1.5}
+.corners{position:absolute;inset:-.43cqw;pointer-events:none;display:flex;justify-content:space-between}
+.corners.low{align-items:flex-end}
+.corners:before,.corners:after{content:"";width:.65cqw;height:.65cqw;background:var(--bg);border:1px solid var(--accent)}
+.pointer{width:2.3cqw;height:2.3cqw;position:absolute;z-index:1;color:var(--accent);pointer-events:none;animation:drift 5s ease-in-out infinite alternate;filter:drop-shadow(0 1px 1px #18181a)}
+.pointer path{fill:currentColor;stroke:#18181a;stroke-width:1}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(4px,2px)}}
+.profile{--accent:var(--blue);grid-column:1/-1;margin-top:6.7cqw;height:27.2cqw;padding:3.75cqw;background-color:#222225;background-image:linear-gradient(#ffffff0e 1px,transparent 1px),linear-gradient(90deg,#ffffff0e 1px,transparent 1px);background-size:3cqw 3cqw}
+.profile>p:first-of-type{font-size:2.33cqw;color:#d6d4d9}
+.profile h1{margin:1.4cqw 0 2.3cqw -.25cqw;font-size:9.5cqw;line-height:1.01;letter-spacing:-.022em;font-weight:825;white-space:nowrap}
+.profile .role{font-size:2.72cqw;line-height:1.3}
+.portrait{position:absolute;bottom:0;right:0;width:33.45%;height:auto;clip-path:polygon(0 83%,8% 77%,29% 68%,30% 65%,29% 53%,25% 45%,23% 37%,20% 32%,19% 24%,23% 12%,32% 4%,44% 0,58% 0,65% 4%,69% 9%,75% 13%,78% 22%,76% 32%,73% 38%,72% 46%,67% 54%,67% 65%,74% 70%,100% 80%,100% 100%,0 100%)}
+.lang{position:absolute;bottom:.85cqw;right:1.55cqw;font-size:1.75cqw}
+.profile .pointer{top:calc(100% + .5cqw);left:100%}
+.about{--accent:var(--violet);grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:18.95cqw;padding:3.5cqw;background:repeating-linear-gradient(to right,#2c2633 0 14cqw,#212123 14cqw 16cqw);background-position:3.5cqw 0}
+.about h2{font-size:3.72cqw;letter-spacing:-.021em;font-weight:620;line-height:1.2}
+.about p{color:#d2cdd7;font-size:2.27cqw;line-height:1.45;max-width:36ch;padding-left:1cqw;font-weight:450}
+.about .pointer,.experience .pointer{left:.35cqw;top:.45cqw;animation-delay:-2s}
+.frame:not(.about) h2{font-size:3.12cqw;font-weight:630;letter-spacing:-.024em;line-height:1.2;margin-bottom:2cqw}
+.projects{--accent:var(--green)}.skills{--accent:var(--orange)}.experience{--accent:var(--red)}.contact{--accent:var(--pink)}
+.projects .pointer{top:.35cqw;left:calc(100% + .35cqw);animation-delay:-3s}
+.skills .pointer{top:100%;left:100%;animation-delay:-1s}.contact .pointer{top:100%;left:0}
+.case,.mail{display:flex;position:relative;align-items:center;gap:1.5cqw;min-height:5.4cqw;width:100%;font-size:2.1cqw;letter-spacing:-.025em;line-height:1.3;border-top:1px solid #424247;transition:background .15s}
+.case svg,.mail svg{width:2.53cqw;height:2.53cqw;flex-shrink:0;fill:none;stroke:var(--accent);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.case .arr,.mail .arr{font-family:Arial;margin-left:auto;font-size:2cqw;color:var(--accent);transition:transform .18s}
+.case:hover .arr,.mail:hover .arr{transform:translate(2px,-2px)}
+.case.marked,.case:focus-visible,.mail{outline:1px dashed #b489ec;outline-offset:.4cqw;background:#b589fc08;border-color:transparent;z-index:2}
+.case.marked:after,.mail:after{content:"Проект";position:absolute;right:0;top:-.5cqw;transform:translateY(-50%);font-weight:550;color:#ddc2ff;background:#503469;padding:.35cqw .8cqw;font-size:1.2cqw;letter-spacing:.01em;line-height:1.3}
+.mail:after{content:"Почта"}.mail:hover,.case:hover{background:#b589fc12}
+.tools{display:grid;gap:1.65cqw;padding-top:.9cqw}
+.tool{display:grid;grid-template-columns:3.5cqw 1fr;gap:1.4cqw;align-items:center;min-height:4.6cqw}
+.tool b,.tool svg{display:grid;place-items:center;width:3.3cqw;height:3.3cqw;border-radius:.5cqw;font-size:1.85cqw;font-family:Arial}
+.tool .name{display:flex;justify-content:space-between;align-items:baseline;gap:1cqw;font-weight:590;font-size:1.88cqw}
+.tool small{color:var(--muted);font-weight:450;font-size:1.5cqw}
+.bar{height:.56cqw;background:#3d3d43;border-radius:1cqw;display:block;margin-top:.6cqw}
+.bar:before{content:"";display:block;height:100%;width:var(--value);border-radius:inherit;background:var(--tone);transform-origin:left;animation:grow .9s .14s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.experience p,.contact p{font-size:1.71cqw;color:#c1c0c6;line-height:1.5}
+.experience b{display:block;font-weight:550;font-size:2.03cqw;color:var(--ink)}
+.experience p+p{border-top:1px solid var(--line);margin-top:1.05cqw;padding-top:1.05cqw}
+.contact p{margin-top:2.3cqw;border-top:1px solid #444;padding-top:1.5cqw}
+.contact .mail{margin:2.8cqw 0 1.9cqw;padding:0 .7cqw;min-height:5.1cqw}
+.contact .copy{display:block;color:var(--pink);font-size:1.58cqw;min-height:38px}
+.contact .copy:hover{text-decoration:underline}
+.dock{position:relative;display:flex;width:fit-content;gap:4px;padding:5px;margin:42px auto 0;z-index:5;border-radius:13px;background:#2c2c2eee;backdrop-filter:blur(10px);box-shadow:0 5px 18px #0006;border:1px solid #48484d}
+.dock a{width:37px;height:37px;display:grid;place-items:center;border-radius:8px;color:#d4d4d8;transition:background-color .2s}
+.dock a:hover{background:#49494e}.dock a.active{background:#1487de;color:white}
+.dock svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dock a:after{content:attr(aria-label);display:none;position:absolute;bottom:calc(100% + 9px);color:white;white-space:nowrap;font-size:12px;background:#343437;padding:5px 9px;border-radius:5px}
+.dock a:hover:after,.dock a:focus-visible:after{display:block}
+@media(pointer:fine){
+ .canvas,.canvas *{cursor:var(--cursor,auto)}
+}
+@media(max-width:740px){
+ header{height:49px;font-size:14px;padding:0 5%;gap:12px}header a{padding-left:12px}header .jump{font-size:12px}
+ .canvas{display:flex;flex-direction:column;gap:13cqw;width:87%}.frame{padding:6cqw}
+ .profile{height:35cqw;margin-top:11cqw;padding:6cqw 3cqw}.profile .role{font-size:3.2cqw}.profile>p:first-of-type{font-size:3.1cqw}
+ .profile h1{font-size:9cqw;margin:1.4cqw 0 2cqw}.portrait{width:37%}.lang{font-size:2.5cqw}
+ .label{font-size:clamp(12px,3.8cqw,17px);bottom:calc(100% + 2.05cqw);gap:1.2cqw}.label svg{width:4.2cqw;height:4.2cqw}
+ .corners{inset:-3px}.corners:before,.corners:after{width:5px;height:5px}.pointer{width:4.6cqw;height:4.6cqw}
+ .about{display:block;padding:5cqw 6cqw}.about h2{font-size:6.2cqw}.about p{font-size:clamp(14px,4.15cqw,20px);margin-top:2.3cqw;padding:0}
+ .frame:not(.about) h2{font-size:clamp(23px,6.5cqw,33px);margin-bottom:5.5cqw}
+ .case,.mail{min-height:clamp(48px,13cqw,65px);gap:3.4cqw;font-size:clamp(15px,4.45cqw,22px)}
+ .case svg,.mail svg{width:5.6cqw;height:5.6cqw}.case .arr,.mail .arr{font-size:5cqw}
+ .case.marked:after,.mail:after{font-size:clamp(10px,2.8cqw,13px);padding:.6cqw 1.8cqw}
+ .tools{gap:5cqw}.tool{grid-template-columns:8cqw 1fr;gap:3cqw}.tool b,.tool svg{width:7.2cqw;height:7.2cqw;font-size:4.4cqw;border-radius:1cqw}
+ .tool .name,.experience b{font-size:clamp(16px,4.6cqw,23px)}.tool small{font-size:3.6cqw}.bar{height:1.2cqw;margin-top:1.4cqw}
+ .experience p,.contact p,.contact .copy{font-size:clamp(14px,4cqw,20px)}.experience p+p,.contact p{padding-top:3cqw;margin-top:3cqw}
+ .contact .mail{min-height:12cqw}.dock{gap:2px}.dock a{width:36px}
+}
+
+dialog{font-family:Manrope,Arial,sans-serif;line-height:1.55}
+.dialogbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialogbar button,.next{border:1px solid #606065;padding:9px 18px;min-height:44px;border-radius:24px}
+.dialogbar button:hover,.next:hover{background:#33333a}
+.dialogbar .eyebrow{font-size:15px;font-weight:600}
+#close{white-space:nowrap}
+.report h2,.details h3{letter-spacing:-.025em}
+.report .details{display:block;max-width:72ch}
+.dialogbar{z-index:5!important}
+.demo{margin:0 0 34px}
+dialog[open]{animation:appear .22s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+dialog{width:min(1060px,95vw);max-width:none;max-height:90dvh;border:1px solid #515159;padding:0;background:#1c1c20;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#09090cbf;backdrop-filter:blur(8px)}
+body:has(dialog[open]){overflow:hidden}
+.dialogbar{padding:14px 5%;position:sticky;top:0;background:#1c1c20f7;z-index:1;border-bottom:1px solid var(--line)}
+.dialogbar span{color:var(--green)}
+.dialogbar button{padding:7px 16px}
+.report{padding:5%}
+.report h2{font-size:clamp(34px,4.1vw,60px);max-width:22ch}
+.report .lead{max-width:55ch;margin:20px 0 38px;color:#d4d3dc;font-size:clamp(18px,1.6vw,23px)}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start}
+.details figure{position:sticky;top:96px}
+figcaption{font-size:13px;color:var(--muted);margin-top:12px}
+.details h3{font-size:24px;margin:0 0 10px;letter-spacing:-.035em}
+.details p{color:#cccbd2;line-height:1.62}
+.details p+h3{margin-top:28px}
+.next{margin:0 5% 5%;color:var(--green)}
+#printCases{display:none}
+
+@media(max-width:640px){.report{padding:6%}.report h2{font-size:29px}.report .lead{margin:16px 0 22px;font-size:17px}.dialogbar .eyebrow{font-size:13px}.dialogbar button{font-size:13px;padding:5px 10px}.details h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+@page{size:A4;margin:12mm}
+@media print{
+ html{color-scheme:light;background:white}body{padding:0;color:var(--ink);background:var(--bg)}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ nav.dock,header .jump,dialog[open],.copy{display:none!important}
+ header{height:10mm;font-size:9pt}
+ .canvas{display:grid;gap:5.3cqw 4%;width:90%}.frame{padding:2.7cqw}.frame.profile{margin-top:6cqw;height:27cqw}
+ .profile h1{font-size:9.5cqw}.profile .role{font-size:2.72cqw}.profile>p:first-of-type{font-size:2.33cqw}.portrait{width:33.45%}.lang{font-size:1.75cqw}
+ .label{font-size:1.8cqw;bottom:calc(100% + .95cqw)}.label svg{width:2cqw;height:2cqw}.pointer{width:2.3cqw;height:2.3cqw}.about{display:grid}.about h2{font-size:3.7cqw}.about p{font-size:2.25cqw;margin:0}.frame:not(.about) h2{font-size:3.1cqw;margin-bottom:2.5cqw}
+ .case,.contact .mail{min-height:5.5cqw;font-size:2.05cqw;gap:1.4cqw}.case svg,.mail svg{width:2.4cqw;height:2.4cqw}.case .arr,.mail .arr{font-size:2cqw}.case.marked:after,.mail:after{font-size:1.2cqw;padding:.3cqw}
+ .tools{gap:1.8cqw}.tool{grid-template-columns:3.5cqw 1fr;gap:1.4cqw}.tool b,.tool svg{width:3.3cqw;height:3.3cqw;font-size:1.85cqw}.tool .name,.experience b{font-size:1.9cqw}.tool small{font-size:1.5cqw}.bar{height:.56cqw;margin-top:.6cqw}.experience p,.contact p{font-size:1.7cqw}.experience p+p,.contact p{padding-top:1cqw;margin-top:1cqw}
+ #printCases{display:block;background:white;color:#19191b}
+ .report{break-before:page;padding:0;background:white;color:#19191b;min-height:265mm}
+ .report .route{margin:9mm 0;display:grid;gap:3mm;padding:8mm;background:var(--route);border-radius:6mm}
+ .route p{display:flex;align-items:center;gap:5mm;padding:5mm;background:#fff;border-radius:3mm;font-weight:650}
+ .route b{font-size:17pt;color:#414149}
+ .report h2{font-size:26pt;max-width:100%}.report .lead{font-size:13pt;margin:4mm 0 6mm;max-width:none;color:#32323a}
+ .details{display:block}.details figure{position:static;max-width:none;margin:0 0 6mm}
+ .details img{width:109mm;margin:auto}.details figcaption{text-align:center;color:#555;font-size:9pt;margin-top:3mm}
+ .details h3{font-size:15pt;margin-bottom:2mm}.details p{color:#24242a;font-size:11pt;line-height:1.45}.details p+h3{margin-top:4mm}
+}
+</style>
+<link rel="stylesheet" href="./board.css">
+<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./covers.css"><link rel="stylesheet" href="./free.css">
+<link rel="icon" href="./cursor.svg">
+<script>if(location.protocol==="https:"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const vt=document.createElement("style");vt.textContent="@view-transition{navigation:auto}";document.head.append(vt)}</script></head>
+<body>
+<header><svg viewBox="0 0 20 30" aria-hidden="true"><path fill="#ff6442" d="M10 0H5a5 5 0 000 10h5z"/><path fill="#ff8b84" d="M10 0h5a5 5 0 010 10h-5z"/><path fill="#a878ff" d="M10 10H5a5 5 0 000 10h5z"/><circle fill="#1bc9ff" cx="15" cy="15" r="5"/><path fill="#13ce84" d="M10 20H5a5 5 0 105 5z"/></svg><a href="#top">Портфолио</a><a href="#board" class="jump">К проектам <svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><button id="grids" aria-pressed="false" aria-label="Показать сетку" title="Сетка макета"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg></button><a class="reach" href="#contact">Связаться</a></header>
+<div class="layout"><main class="canvas">
+<section aria-label="Профиль" id="top" class="frame profile"><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v20M17 2v20M2 7h20M2 17h20"/></svg> 00 &nbsp;Профиль</div><i class="corners"></i><i class="corners low"></i><svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1 22 11 12 13 9 22Z"/></svg><p>Hayo,</p><h1>Илья Хузин</h1><p class="role">UX/UI, Product Designer</p><img class="portrait" src="./portrait.jpg" alt="Илья Хузин"><span class="lang">English B1</span></section>
+<section class="board" id="board" aria-label="Доска проектов" aria-roledescription="Карусель">
+ <div class="board-head">
+  <h2>Доска проектов</h2>
+  <div class="board-actions">
+   <span class="board-position" aria-live="polite">01 / 06</span>
+   <button type="button" aria-controls="film" class="prev-card" aria-label="Предыдущий проект"><svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+   <button type="button" aria-controls="film" class="next-card" aria-label="Следующий проект"><svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </div>
+ <div id="film" class="film" role="group" aria-label="Проекты"></div>
+</section>
+<section aria-label="Обо мне" id="about" class="frame about"><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v20M17 2v20M2 7h20M2 17h20"/></svg> 01 &nbsp;Обо мне</div><i class="corners"></i><i class="corners low"></i><svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1 22 11 12 13 9 22Z"/></svg><h2>От исследования<br>до прототипа</h2><p>Наблюдаю, где люди теряются в интерфейсе. Проектирую экраны и проверяю, понятен ли следующий шаг.</p></section>
+<section aria-label="Проекты" id="work" class="frame projects"><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v14h18V5H11L9 3H3z"/></svg> 02 &nbsp;Проекты</div><i class="corners"></i><i class="corners low"></i><svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1 22 11 12 13 9 22Z"/></svg><h2>Разборы проектов</h2><button class="case marked" data-id="alpha" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4M3 20h18M7 16v-4M12 16V7M17 16v-6"/></svg>Альфа-Банк — CJM<span aria-hidden="true" class="arr"><svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button>
+<button class="case" data-id="buddy" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H9l-5 3zM8 11h1m6 0h1M12 6V3"/></svg>Авито — AI Buddy<span aria-hidden="true" class="arr"><svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button>
+<button class="case" data-id="vtb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>ВТБ — Контур<span aria-hidden="true" class="arr"><svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button>
+<button class="case" data-id="hack" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v14H3zM7 7V3h10v4M3 12h18M11 11v3h2v-3"/></svg>Альфа-Хак<span aria-hidden="true" class="arr"><svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button>
+<button class="case" data-id="lassard" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>LASSARD — Открытый цикл<span aria-hidden="true" class="arr"><svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button>
+<button class="case" data-id="cadr" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 15l3 3 5-5"/></svg>CADR — Бронирование<span aria-hidden="true" class="arr"><svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button></section>
+<section aria-label="Навыки" id="skills" class="frame skills"><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v20M17 2v20M2 7h20M2 17h20"/></svg> 03 &nbsp;Навыки</div><i class="corners"></i><i class="corners low"></i><svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1 22 11 12 13 9 22Z"/></svg><h2>Инструменты</h2><div class="tools"><div class="tool" style="--value:90%;--tone:#b488fc"><svg viewBox="0 0 20 30" aria-hidden="true"><path fill="#ff6442" d="M10 0H5a5 5 0 000 10h5z"/><path fill="#ff8b84" d="M10 0h5a5 5 0 010 10h-5z"/><path fill="#a878ff" d="M10 10H5a5 5 0 000 10h5z"/><circle fill="#1bc9ff" cx="15" cy="15" r="5"/><path fill="#13ce84" d="M10 20H5a5 5 0 105 5z"/></svg><div><div class="name">Figma<small>90%</small></div><i class="bar"></i></div></div><div class="tool" style="--value:85%;--tone:#73bfff"><b style="background:#001e36;color:#42beff">Ps</b><div><div class="name">Photoshop<small>85%</small></div><i class="bar"></i></div></div><div class="tool" style="--value:80%;--tone:#ffac63"><b style="background:#301000;color:#ff9419">Ai</b><div><div class="name">Illustrator<small>80%</small></div><i class="bar"></i></div></div><div class="tool" style="--value:55%;--tone:#6dbbff"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#1998ea" d="M23 1 10 13 4 8 1 10v12l3 2 6-5 13 12 8-3V4zM6 18l-2-2 2-2 2 2zM13 16l10-7v14z"/><path fill="#77ccff" d="M23 1v30l8-3V4z"/></svg><div><div class="name">Visual Studio Code<small>55%</small></div><i class="bar"></i></div></div><div class="tool" style="--value:75%;--tone:#5dd9db"><b style="background:linear-gradient(120deg,#00e6cf,#7349fe);border-radius:50%;font:italic 700 1.5em Georgia">C</b><div><div class="name">Canva<small>75%</small></div><i class="bar"></i></div></div></div></section>
+<section aria-label="Опыт" id="experience" class="frame experience"><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v20M17 2v20M2 7h20M2 17h20"/></svg> 04 &nbsp;Опыт</div><i class="corners"></i><i class="corners low"></i><svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1 22 11 12 13 9 22Z"/></svg><h2>Опыт и специализация</h2><p><b>UX/UI и продуктовый дизайн</b>С 2024 года — 4 заказа на Kwork</p><p><b>РТУ МИРЭА</b>Компьютерный дизайн</p><p><b>Яндекс Практикум</b>Фронтенд-разработка. HTML, CSS и JavaScript. Работа с DOM и API, валидация форм, модули и сборка кода.<br>Дополнительные модули курса — React и применение ИИ в разработке.</p></section>
+<section aria-label="Контакты" id="contact" class="frame contact"><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v20M17 2v20M2 7h20M2 17h20"/></svg> 05 &nbsp;Контакты</div><i class="corners"></i><i class="corners low"></i><svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1 22 11 12 13 9 22Z"/></svg><h2>Связаться</h2><a class="mail" href="mailto:sollleniy@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H3v14h18zM3 5l9 8 9-8"/></svg>Написать на почту <span class="arr"><svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><button class="copy" aria-live="polite">Скопировать адрес</button><p>Ищу стажировку в продуктовом или веб-дизайне в Москве или удалённо по России.</p></section>
+</main></div>
+<nav class="dock" aria-label="Разделы портфолио"><a href="#top" aria-label="Профиль" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l6 17 2-8 8-2z"/></svg></a><a href="#board" aria-label="Доска"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM15 3h6v5h-6zM3 15h8v6H3zM15 12h6v9h-6z"/></svg></a><a href="#about" aria-label="Обо мне"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v20M17 2v20M2 7h20M2 17h20"/></svg></a><a href="#work" aria-label="Проекты"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v14h18V5H11L9 3H3z"/></svg></a><a href="#skills" aria-label="Навыки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M7 9h10M7 13h6"/></svg></a><a href="#experience" aria-label="Опыт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l8-4 8 4v12l-8 4-8-4zM4 6l8 5 8-5M12 11v11"/></svg></a><a href="#contact" aria-label="Контакты"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H3v14h18zM3 5l9 8 9-8"/></svg></a></nav>
+<dialog aria-labelledby="case-title">
+ <div class="dialogbar"><span class="eyebrow"></span><button id="close" autofocus>Закрыть <svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div id="case-body"></div>
+ <div class="dialog-end"><button class="next"></button><a class="full-demo" target="_blank" rel="noopener">Открыть прототип <svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</dialog>
+<div id="printCases"></div>
+<script src="./cases.js"></script>
+<script>
+const projects = [
+  {
+    label:'Альфа-Банк — UX-исследование',
+    title:'Начислят ли мне кешбэк?',
+    lead:'В учебном проекте я провёл две модерируемые UX-сессии. Участникам нужно было найти предложение Lamoda и понять, как получить кешбэк.',
+    sections:[
+      ['Два пути к магазину','Один участник открыл раздел «Выгода», второй нашёл Lamoda через поиск. Оба сомневались, засчитают ли покупку. Один участник решил уточнить условия у поддержки.'],
+      ['Что показала карта пути','В команде мы составили CJM из семи этапов. В двух сессиях вопрос о начислении возникал уже до покупки. Поэтому я бы вынес условия туда, где человек решает, переходить ли в магазин.'],
+      ['Три предложения','Дать отдельный вход в партнёрский кешбэк и поиск по названию. Возле кнопки перехода в магазин показать чек-лист условий. После покупки добавить к операции статус участия и дату начисления. Рекомендации остались учебными.']
+    ]
+  },
+  {
+    label:'Авито — AI Buddy',
+    title:'От запроса до открытия доступа',
+    lead:'Для AI Buddy я проектировал запрос доступа, подтверждение и статусы для стажёра. Главный вопрос на каждом шаге — что уже произошло и нужно ли что-то делать самому.',
+    sections:[
+      ['Отправка запроса','После нажатия кнопки стажёру нужно понять, принята ли заявка. В реконструкции первый шаг подтверждает отправку и остаётся видимым, пока заявка на рассмотрении.'],
+      ['Ожидание','Статус «На согласовании» отделяет получение заявки от выдачи доступа. Так стажёр видит, что запрос уже в работе, и может вернуться к другим задачам.'],
+      ['Открытие доступа','Финальный статус сообщает, когда можно приступать к работе. В следующем тесте я бы проверил, различают ли стажёры отправленную заявку и уже выданный доступ.']
+    ]
+  },
+  {
+    label:'ВТБ — Контур',
+    title:'Проверка перевода через СБП',
+    lead:'В проекте «Контур» я прорабатывал перевод через СБП и проверку операции. Для портфолио воссоздал экран перед отправкой денег, когда ещё можно исправить ошибку в реквизитах.',
+    sections:[
+      ['Что сверить','Перед переводом важно заметить ошибку в сумме или имени получателя. В этом варианте я выделил сумму крупным кеглем, а получателя расположил сразу под ней.'],
+      ['Что видит аналитик','В демонстрации перевод на синтетических данных попадает в очередь на проверку. Сотрудник видит данные исходной операции, а результат разбора сохраняется в журнале решений.'],
+      ['Как проверить решение','Я бы предложил участнику сверить данные с исходным запросом, в котором отличается сумма или имя. Наблюдал бы, на каком шаге он замечает расхождение и пытается исправить ошибку.']
+    ]
+  },
+  {
+    label:'Альфа-Хак — Кредитный кабинет',
+    title:'Одна заявка для двух ролей',
+    lead:'Я руководил командой из пяти человек. Для малого и микробизнеса мы собрали прототип кредитного кабинета с двумя ролями.',
+    sections:[
+      ['Предприниматель','В нашем сценарии предприниматель отправляет заявку и ждёт решения банка. Понятный статус помогает отличить черновик от заявки, которую уже рассматривают.'],
+      ['Сотрудник банка','Со стороны банка нужен другой порядок действий. Сотрудник получает заявку, изучает данные и при необходимости возвращает её на уточнение.'],
+      ['Переход между ролями','В демонстрации можно увидеть, как запрос сотрудника превращается в задачу для предпринимателя. Пример с покупкой оборудования воссоздан для портфолио.']
+    ]
+  },
+  {
+    label:'LASSARD — Открытый цикл',
+    title:'Три маршрута по одному шоуруму',
+    lead:'Для конкурса «Открой#Моспром» я работал над предпроектной концепцией шоурума LASSARD площадью 626 м². Главная задача — показать одно и то же пространство разным гостям.',
+    sections:[
+      ['Клиенты — 50 минут','Маршрут начинается с вопроса о задаче клиента и ведёт от компонентов к демонстрации техники. Финальная часть отведена под разбор образцов и обсуждение следующего шага.'],
+      ['Студенты — 30 минут','Учебный маршрут строится вокруг профессий. После первого знакомства со специальностями группа переходит к стенду и симулятору.'],
+      ['СМИ — 20 минут','Для короткого визита предусмотрен отдельный маршрут. В нём важно быстро получить общее представление о производстве и оставить время для вопросов. В 2026 году я получил диплом участника конкурса.']
+    ]
+  },
+  {
+    label:'CADR — Бронирование',
+    title:'От выбора зала до брони',
+    lead:'Я проектировал сценарий бронирования зала. В портфолио показываю, как связать выбор пространства, времени и финальную проверку.',
+    sections:[
+      ['Выбор зала','На первом шаге человек выбирает пространство под съёмку. На сайте я разместил рядом с каждой фотографией описание света и примеры съёмок. Залы можно сравнить прямо в форме бронирования.'],
+      ['Выбор времени','Дата и время должны относиться именно к выбранному залу. В демонстрации можно пройти этот путь и проверить, что выбранные параметры сохраняются.'],
+      ['Проверка перед бронью','В конце сценария важно ещё раз увидеть параметры бронирования вместе. Пример иллюстрирует логику интерфейса, все данные в нём демонстрационные.']
+    ]
+  }
+];
+const cards = Array.from(document.querySelectorAll('.case'));
+const dialog = document.querySelector('dialog');
+const next = document.querySelector('.next');
+const closeButton = document.querySelector('#close');
+function report(index, print=false){
+  const project = projects[index];
+  const article = document.createElement('article');
+  article.className = 'report';
+  const heading = document.createElement('h2');
+  if (!print) heading.id = 'case-title';
+  heading.textContent = print ? project.label : project.title;
+  const lead = document.createElement('p');
+  lead.className = 'lead';
+  lead.textContent = project.lead;
+  const detail = document.createElement('div');
+  detail.className = 'details';
+  const figure = document.createElement('figure');
+  const caption = document.createElement('figcaption');
+  caption.textContent = index === 2 ? 'Реконструкция сценария. Сумма и получатель вымышлены.' : 'Иллюстрация сценария, воссозданная для портфолио.';
+  if (print && index < 3) {
+    const picture = document.createElement('img');
+    picture.src = ['./alpha.svg','./buddy.svg','./vtb.svg'][index];
+    figure.append(picture, caption);
+  }
+  const text = document.createElement('div');
+  for (const [title, body] of project.sections) {
+    const h = document.createElement('h3');
+    h.textContent = title;
+    const p = document.createElement('p');
+    p.textContent = body;
+    text.append(h,p);
+  }
+  if (print && index < 3) detail.append(figure);
+  if (print && index >= 3) {
+    const routes = [
+      ['#ffdce3','Предприниматель отправляет заявку','Сотрудник банка запрашивает уточнение','Предприниматель дополняет заявку'],
+      ['#d5f0dd','Клиенты — Образцы и демонстрация','Студенты — Знакомство с профессиями','СМИ — Съёмка и комментарий инженера'],
+      ['#ffe1be','Выбрать зал','Сверить доступное время','Проверить параметры бронирования']
+    ];
+    const [tone,...steps] = routes[index-3];
+    const route = document.createElement('div');
+    route.className='route';
+    route.style.setProperty('--route',tone);
+    steps.forEach((value,i)=>{
+      const item=document.createElement('p');
+      const number=document.createElement('b');
+      number.textContent='0'+(i+1);
+      item.append(number,value);
+      route.append(item);
+    });
+    article.append(heading,lead,route,detail);
+    detail.append(text);
+    return article;
+  }
+  detail.append(text);
+  article.append(heading,lead,detail);
+  return article;
+}
+function showCase(index){
+  mark(cards[index]);
+  const article=report(index);
+  const demo=document.createElement('div');
+  demo.className='demo';
+  demo.dataset.caseDemo=cards[index].dataset.id;
+  article.querySelector('.details').before(demo);
+  document.querySelector('#case-body').replaceChildren(article);
+  if(window.mountCase) window.mountCase(demo,demo.dataset.caseDemo);
+  dialog.querySelector('.eyebrow').textContent = projects[index].label;
+  const following = (index+1)%projects.length;
+  window.addBoardPreview(article, index);
+  present(article,index);
+  next.replaceChildren('Далее — '+projects[following].label.split(' — ')[0]);
+  next.insertAdjacentHTML('beforeend','<svg class="direction" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>');
+  next.onclick = () => showCase(following);
+  if(!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  closeButton.focus({preventScroll:true});
+}
+cards.forEach((card,i)=>{
+  card.addEventListener('click',()=>showCase(i));
+  document.querySelector('#printCases').append(report(i,true));
+});
+closeButton.onclick = () => dialog.close();
+dialog.addEventListener('click', event => {
+  if(event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) dialog.close();
+});
+
+const frames = Array.from(document.querySelectorAll('.frame'));
+const dock = Array.from(document.querySelectorAll('.dock a'));
+const canvas = document.querySelector('.canvas');
+function highlight(frame) {
+  frames.forEach(section=>section.classList.toggle('chosen',frame===section));
+  dock.forEach(link=>link.classList.toggle('active',link.hash==='#'+frame.id));
+}
+for(const frame of frames){
+  const color=getComputedStyle(frame).getPropertyValue('--accent').trim();
+  const pointer='<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"><path fill="'+color+'" stroke="#161618" stroke-width="1.3" d="M1 1 22 11 12 13 9 22Z"/></svg>';
+  frame.style.setProperty('--cursor','url("data:image/svg+xml,'+encodeURIComponent(pointer)+'") 1 1,auto');
+  frame.addEventListener('click',()=>highlight(frame));
+}
+dock.forEach((link,i)=>link.addEventListener('click',()=>highlight(document.querySelector(link.hash))));
+function mark(card){cards.forEach(other=>other.classList.toggle('marked',other===card))}
+cards.forEach((card,i)=>{
+  card.addEventListener('focus',()=>mark(card));
+  card.addEventListener('pointerenter',()=>mark(card));
+  card.addEventListener('keydown',event=>{
+    if(!['ArrowDown','ArrowUp'].includes(event.key))return;
+    event.preventDefault();
+    cards[(i+(event.key==='ArrowDown'?1:-1)+cards.length)%cards.length].focus();
+  });
+});
+const copy=document.querySelector('.copy');
+let timer;
+copy.onclick=async()=>{
+  clearTimeout(timer);
+  const email=document.querySelector('.mail').getAttribute('href').slice(7);
+  try{await navigator.clipboard.writeText(email);copy.textContent='Адрес скопирован'}
+  catch{
+    const field=document.createElement('textarea');
+    field.value=email;field.style.cssText='position:fixed;left:-9999px;top:0';
+    document.body.append(field);
+    field.select();
+    copy.textContent=document.execCommand('copy')?'Адрес скопирован':'Откройте ссылку «Написать на почту»';
+    field.remove();
+    copy.focus({preventScroll:true});
+  }
+  timer=setTimeout(()=>copy.textContent='Скопировать адрес',2800);
+};
+</script>
+<script src="./projects.js"></script><script src="./board.js"></script>
+<script src="./studio.js"></script>
+<script src="./covers.js"></script><script src="./free.js"></script>
+</body>
+</html>
+
