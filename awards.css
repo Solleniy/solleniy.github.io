@@ -41,3 +41,4 @@ dialog.award-view{--accent:#f3ca64;width:100vw;max-width:none;height:100dvh;max-
 @media print{.award-track{display:block;overflow:visible}.award-card{break-inside:avoid;margin:16px 0}.award-tabs,.award-nav,.award-expand{display:none}}
 .award-nav span{white-space:nowrap}
 @media(max-width:365px){.awards .award-bar h2{font-size:18px}.award-bar{gap:4px}.award-nav span{font-size:11px}}
+.award-result{color:#f3ca64;text-decoration:underline;text-underline-offset:4px}.award-result:hover{color:white}
