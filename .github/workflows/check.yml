@@ -1,0 +1,17 @@
+name: Check public portfolio
+on: [push, workflow_dispatch]
+permissions: {}
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check pages, styles and video
+        run: |
+          for file in index.html alpha.html buddy.html cadr.html demo.html hack.html lassard.html board.js free.js board.css media/showroom-v11.mp4; do
+            curl -fsSL --retry 2 --max-time 18 "https://solleniy.github.io/$file" -o "$file.tmp" --create-dirs
+            test -s "$file.tmp"
+            echo "OK $file"
+          done
+          grep -q 'board.js' index.html.tmp
+          ! grep -qi 'chatgpt' index.html.tmp
