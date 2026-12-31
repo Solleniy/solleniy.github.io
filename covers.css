@@ -70,7 +70,7 @@
  .board-info p{min-width:100%;margin:0 0 5px}
  .board .shot-frame{border-radius:4px}
  .meter{display:block;height:3px;background:#3c3c40}
- .meter i{display:block;width:16.6666667%;height:100%;background:var(--current);transform:translateX(var(--offset));transition:transform .3s}
+ .meter i{display:block;width:calc(100% / 7);height:100%;background:var(--current);transform:translateX(var(--offset));transition:transform .3s}
  .overview .meter{display:none}
  .overview .shot-name{min-height:36px;align-items:end}
  .overview .shot-pic{aspect-ratio:1.65}

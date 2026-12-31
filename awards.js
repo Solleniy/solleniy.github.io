@@ -1,8 +1,8 @@
 (()=>{
  const data=[
   '«Наследие» — победа в номинации «Самая активная команда»',
-  'Усадьба «Михайловское» — диплом за дизайн-проект',
-  'ЛАССАРД — диплом участника хакатона «Открой#Моспром»'
+  'Усадьба «Михайловское» — 2-е место',
+  'ЛАССАРД — 2-е место на хакатоне «Открой#Моспром»'
  ];
  const main=document.querySelector('#awards'), viewer=document.createElement('dialog');
  const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
@@ -46,7 +46,7 @@
   return {go,index:()=>pos};
  }
  const small=setup(main), big=setup(viewer);
- document.querySelectorAll('#experience .award-result').forEach(link=>link.addEventListener('click',()=>small.go(link.id==='estate-diploma'?1:0,true)));
+ document.querySelectorAll('#experience .award-result[href*=awards]').forEach(link=>link.addEventListener('click',()=>small.go(link.id==='estate-diploma'?1:0,true)));
  main.querySelectorAll('.award-photo').forEach((b,i)=>b.onclick=()=>{viewer.showModal();big.go(i,true)});
  viewer.querySelector('.award-close').onclick=()=>viewer.close();
  viewer.onclose=()=>small.go(big.index(),true);

@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Михайловское. За кулисами времени — Илья Хузин</title>
+<meta name="description" content="Как план усадьбы, метлахская плитка и парадная лестница стали основой фирменного стиля. Концепция команды №7 форума «Наследие».">
+<link rel="stylesheet" href="estate.css"></head><body>
+<header><a href="./index.html#board">Илья Хузин</a><a href="#identity">Айдентика</a><a href="#source">Материалы</a></header>
+<main>
+<section class="hero"><div>
+<small>Форум «Наследие» / Команда №7</small>
+<h1><img src="media/estate-logo.webp" alt="Михайловское. За кулисами времени"></h1>
+<p>Как рассказать историю усадьбы по дороге от входа в парк до главного дома?</p>
+<a class="next" href="#route">Пройти маршрут <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</div><img class="scene" src="media/estate-stage.webp" alt="Концептуальная иллюстрация усадебной сцены с театральным занавесом"></section>
+<section class="intro">
+<div><small>Задача команды</small><h2>Один парк,<br>три эпохи</h2></div>
+<div><p>Для проекта реставрации «Михайловского» мы предложили маршрут в обратном времени. От современного парка гость идёт через территорию бывшего санатория к усадьбе XVIII века.</p>
+<h3>Моя роль</h3><p>Я работал в группе дизайнеров над визуальным образом усадьбы. Вместе с архитекторами, реставраторами, строителями, ландшафтными архитекторами, экономистами и юристами мы готовили общую концепцию.</p></div>
+</section>
+<section id="route" class="route"><small>Маршрут посетителя</small><h2>Из парка к главному дому</h2>
+<div class="options" role="group" aria-label="Выбрать эпоху"><button aria-pressed="true">Сегодня</button><button aria-pressed="false">Санаторий</button><button aria-pressed="false">XVIII век</button></div>
+<div class="pair">
+<figure><a href="media/estate-plan.webp"><img src="media/estate-plan.webp" alt="План трёх исторических зон парка"></a><figcaption>Схема зонирования парка</figcaption></figure>
+<figure aria-live="polite"><a id="detail" href="media/estate-today.webp"><img id="view" src="media/estate-today.webp" alt="Эскиз входной группы парка"></a><figcaption id="story">У входа в парк гость знакомится с маршрутом. У каскадного пруда команда предложила проводить студенческий арт-фестиваль.</figcaption></figure></div>
+</section>
+<section id="identity"><small>Визуальная концепция</small><h2>Из деталей усадьбы<br>в фирменный знак</h2>
+<p>За основу модульной сетки мы взяли план территории. В графике повторили мотивы метлахской плитки и фрагменты парадной лестницы. Так у посетителя появляется возможность узнать в деталях дома узор, который он уже видел на прогулке.</p>
+<div class="trio">
+<figure><img src="media/estate-tile.webp" loading="lazy" alt="Сине-белый геометрический узор"><figcaption>Мотив метлахской плитки</figcaption></figure>
+<figure><img src="media/estate-grid.webp" loading="lazy" alt="Линии построения знака"><figcaption>Сетка построения</figcaption></figure>
+<figure><img src="media/estate-mark.webp" loading="lazy" alt="Бордовый графический элемент"><figcaption>Элемент фирменного стиля</figcaption></figure>
+</div></section>
+<section class="applied"><figure><a href="media/estate-sign.webp"><img src="media/estate-sign.webp" alt="Макет информационного стенда в парке" loading="lazy"></a></figure>
+<div><small>Носители</small><h2>На аллее и в руках</h2><p>В парке графика обрамляет информационный стенд. На обложке блокнота тот же мотив становится повторяющимся орнаментом.</p><div class="pair"><img src="media/estate-book.webp" alt="Макет блокнота с зелёным орнаментом" loading="lazy"><img src="media/estate-box.webp" alt="Макет упаковки в фирменном стиле" loading="lazy"></div></div></section>
+<section id="source"><small>Результат / 2-е место</small><h2>«Михайловское.<br>За кулисами времени»</h2>
+<p>Команда №7 также победила в номинации «Самая активная команда». На странице показаны эскизы и макеты из нашей конкурсной презентации.</p>
+<a class="next" href="https://disk.yandex.ru/d/gGBpkHtuagdUQQ" target="_blank" rel="noopener">Материалы на Яндекс Диске <svg viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg></a>
+<p class="note">Презентация, проектный планшет и пояснительная записка</p>
+<a href="./index.html#estate">Вернуться в портфолио</a></section>
+</main>
+<script>
+const moments=[
+ ['today','Эскиз входной группы парка',document.querySelector('#story').textContent],
+ ['walk','Эскиз прогулочной аллеи','На участке бывшего санатория ритм прогулки замедляется. Здесь мы предложили устроить тихие места для отдыха и павильоны для чтения.'],
+ ['past','Эскиз световых фигур в парке','В конце маршрута гость выходит к липовому партеру и главному дому. Световые силуэты напоминают о жизни усадьбы XVIII века.']
+];
+const buttons=document.querySelectorAll('.options button'),picture=document.querySelector('#view');
+buttons.forEach((btn,i)=>btn.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ const [id,alt,text]=moments[i];
+ document.querySelector('#detail').href=picture.src='media/estate-'+id+'.webp';
+ picture.alt=alt;document.querySelector('#story').textContent=text;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)picture.animate([{opacity:.25},{opacity:1}],{duration:320});
+});
+</script></body></html>

@@ -12,6 +12,7 @@ const scenes={
 };
 for(const shot of shots){
  const id=shot.dataset.project;
+ if(id==='estate')continue;
  const surface=shot.querySelector('.shot-frame');
  surface.replaceChildren();
  const art=document.createElement('span');

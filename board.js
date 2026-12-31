@@ -11,7 +11,8 @@
     ['vtb','ВТБ — Контур','./media/vtb.jpg','#85beff'],
     ['hack','Альфа-Хак','./media/hack.jpg','#ff92b2'],
     ['lassard','LASSARD','./media/lassard.jpg','#91d6ac'],
-    ['cadr','CADR','./media/room0.png','#ffbf81']
+    ['cadr','CADR','./media/room0.png','#ffbf81'],
+    ['estate','Михайловское','./media/estate-stage.webp','#f2c5a1']
   ];
   const outbound = document.querySelector('.full-demo svg');
   let current = 0;
@@ -57,7 +58,7 @@
     layers:'M12 3 2 8l10 5 10-5zM3 12l9 5 9-5M3 16l9 5 9-5'
   };
   const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="direction"><path d="'+icons[name]+'"/></svg>';
-  const topics=['UX-исследование','Онбординг','Антифрод','Кредитный кабинет','Шоурум','Бронирование'];
+  const topics=['UX-исследование','Онбординг','Антифрод','Кредитный кабинет','Шоурум','Бронирование','Айдентика'];
   const tools=document.createElement('div');
   tools.className='zoom-bar';
   tools.innerHTML='<button class="show-all">'+icon('all')+'Все</button><span class="swipe-note">'+icon('drag')+'Тяните ПКМ</span><button class="shrink" aria-label="Уменьшить масштаб">'+icon('minus')+'</button><button class="zoom-value" aria-label="Вернуть исходный масштаб" title="Исходный масштаб">100%</button><button class="grow" aria-label="Увеличить масштаб">'+icon('plus')+'</button>';
@@ -85,7 +86,7 @@
       const frame=document.createElement('span');
       frame.className='shot-frame';
       const img=imgFor(i);
-      if(id==='cadr')img.src='./media/room'+j+'.png';else if(j)img.src=src.replace('.jpg','-'+(j+1)+'.jpg');
+      if(id==='estate')img.src='./media/estate-'+['stage','sign','book'][j]+'.webp';else if(id==='cadr')img.src='./media/room'+j+'.png';else if(j)img.src=src.replace('.jpg','-'+(j+1)+'.jpg');
       frame.append(img);
       pic.append(frame);
     }
@@ -159,7 +160,7 @@
   grow.onclick=()=>resize(1);
   shrink.onclick=()=>resize(-1);
   zoom.onclick=()=>resize(0);
-  info.querySelector('button').onclick=()=>showCase(current);
+  info.querySelector('button').onclick=()=>projects[current][0]==='estate'?location.assign(projectURL('estate')):showCase(current);
   prev.onclick=()=>go(current-1);
   next.onclick=()=>go(current+1);
   board.addEventListener('keydown',event=>{

@@ -9,7 +9,7 @@ desk.hidden=true;desk.id='desk';desk.setAttribute('role','dialog');desk.setAttri
 desk.innerHTML='<div class="plane"><div class="world"></div></div><div class="strip upper"><select aria-label="Выбрать блок"></select><a class="visit">Открыть</a><span class="hint">Тяните блок за центр, меняйте размер за края. ПКМ двигает холст</span><button class="finish">Готово</button></div><div class="strip lower"><button class="undo" aria-label="Отменить последнее действие">Отменить</button><button class="less" aria-label="Уменьшить">−</button><button class="fit" title="Показать все блоки"></button><button class="more" aria-label="Увеличить">+</button><button class="restore">Сбросить</button></div>';
 document.body.append(desk);
 const find=s=>desk.querySelector(s),plane=find('.plane'),world=find('.world'),menu=find('select'),visit=find('.visit');
-const sources=[q('#top'),...document.querySelectorAll('.film .shot'),...document.querySelectorAll('.canvas>.frame:not(.profile)')];
+const sources=[q('#top'),...document.querySelectorAll('.film .shot:not([data-project="estate"])'),...document.querySelectorAll('.canvas>.frame:not(.profile)'),q('.film [data-project="estate"]')];
 const storage='khuzin.desk.1.'+(innerWidth<=740?'compact':'wide');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let items=[],initial,boxes,active=0,x=0,y=0,k=1,drag,returnTo;
@@ -49,11 +49,13 @@ function init(){
  });
  initial=items.map(o=>o.box);
  for(let i=8;i<items.length;i++)initial[i].top=i<10?initial[7].h+105:Math.max(...initial.slice(8,10).map(b=>b.top+b.h))+100;
- initial.at(-1).top=Math.max(...initial.slice(8,-1).map(b=>b.top+b.h))+105;
+ initial.at(-2).top=Math.max(...initial.slice(8,-2).map(b=>b.top+b.h))+105;
+ initial.at(-1).left=0;initial.at(-1).top=initial[6].top+345;
  boxes=structuredClone(initial);
  try{
   const data=JSON.parse(localStorage.getItem(storage));
-  if(data?.length===boxes.length-1)data.push({...initial.at(-1),top:Math.max(...data.map(b=>b.top+b.h))+105});
+  if(data?.length===boxes.length-2)data.push({...initial.at(-2),top:Math.max(...data.map(b=>b.top+b.h))+105});
+  if(data?.length===boxes.length-1)data.push({...initial.at(-1),top:Math.max(...data.filter(b=>b.left<510).map(b=>b.top+b.h),0)+105});
   if(data?.length===boxes.length&&data.every(b=>['left','top','w','h','z'].every(p=>Number.isFinite(b[p]))&&b.w>=160&&b.h>=90))boxes=data;
  }catch{}
 }

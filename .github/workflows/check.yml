@@ -9,11 +9,11 @@ jobs:
       - name: Check pages, styles and video
         run: |
           for attempt in {1..16}; do
-            if curl -fsSL --max-time 10 "https://solleniy.github.io/?check=$GITHUB_SHA" -o current.html && grep -q 'id="awards"' current.html; then break; fi
+            if curl -fsSL --max-time 10 "https://solleniy.github.io/?check=$GITHUB_SHA" -o current.html && grep -q 'href="estate.html"' current.html; then break; fi
             sleep 6
           done
-          grep -q 'id="awards"' current.html
-          for file in awards.js awards.css media/award-1.jpg media/award-2.jpg media/award-3.jpg index.html alpha.html buddy.html cadr.html demo.html hack.html lassard.html board.js free.js board.css media/showroom-v11.mp4; do
+          grep -q 'href="estate.html"' current.html
+          for file in estate.html estate.css media/estate-stage.webp media/estate-plan.webp awards.js awards.css media/award-1.jpg media/award-2.jpg media/award-3.jpg index.html alpha.html buddy.html cadr.html demo.html hack.html lassard.html board.js free.js board.css media/showroom-v11.mp4; do
             curl -fsSL --retry 2 --max-time 18 "https://solleniy.github.io/$file" -o "$file.tmp" --create-dirs
             test -s "$file.tmp"
             echo "OK $file"

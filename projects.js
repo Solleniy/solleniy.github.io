@@ -1,4 +1,5 @@
 window.works={
+ estate:['Михайловское','Связать три эпохи усадьбы в одном маршруте с помощью графики и навигации.','#f2c5a1','#751f31'],
  alpha:['Альфа-Банк','Выяснить, где человек теряется по пути к кешбэку и как помочь ему проверить условия покупки заранее.','#ff9789','#c82e22'],
  buddy:['Авито — AI Buddy','Помочь стажёру запросить доступ и понять, кто рассматривает заявку и когда можно начать работу.','#bca5ff','#5036b3'],
  vtb:['ВТБ — Контур','Связать перевод клиента с проверкой аналитика, чтобы ход принятия решения можно было восстановить по журналу.','#89bdff','#154cc0'],
@@ -8,7 +9,7 @@ window.works={
 };
 window.labURL='https://antifraud-lab-sollen.dcj7jqs7zb.chatgpt.site/';
 window.projectURL=id=>id==='vtb'?window.labURL:'./'+id+'.html';
-window.mediaCounts={alpha:3,buddy:3,vtb:2,hack:3,lassard:3,cadr:3};
+window.mediaCounts={estate:3,alpha:3,buddy:3,vtb:2,hack:3,lassard:3,cadr:3};
 // Some static hosts return the full MP4 even for a range request.
 window.playChapter=async (video,seconds)=>{
  const token=video.chapterRequest=(video.chapterRequest||0)+1;
